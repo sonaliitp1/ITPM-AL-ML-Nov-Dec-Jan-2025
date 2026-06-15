@@ -1,0 +1,18 @@
+[
+    {
+        "empid":101,
+        "ename":"John",
+        "salary":45000
+    },
+    {
+        "empid":102,
+        "ename":"Martin",
+        "salary":99876
+    },
+    {
+        "empid":103,
+        "ename":"Scott",
+        "salary":67890
+    }
+
+]
