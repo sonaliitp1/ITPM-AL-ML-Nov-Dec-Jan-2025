@@ -1,0 +1,16 @@
+[{
+  "team": "MI",
+  "players": [
+    {"name": "Rohit Sharma", "runs": 500},
+    {"name": "Suryakumar Yadav", "runs": 400}
+  ]
+},
+
+{
+   "team": "RCB",
+  "players": [
+    {"name": "Virat Kohali", "runs": 3400},
+    {"name": "Rajat Patidar", "runs": 400}
+  ]
+}
+]

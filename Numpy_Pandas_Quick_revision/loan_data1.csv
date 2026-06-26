@@ -1,0 +1,9 @@
+Loan_ID,Gender,Income,LoanAmount,Credit_History,Loan_Status
+L1,Male,50000,200,1,Approved
+L2,Female,60000,250,1,Approved
+L3,Male,NaN,300,0,Rejected
+L4,Female,45000,NaN,1,Approved
+L5,Male,70000,400,1,Approved
+L6,Female,30000,150,0,Rejected
+L7,Male,80000,500,1,Approved
+L8,Female,NaN,350,1,Approved

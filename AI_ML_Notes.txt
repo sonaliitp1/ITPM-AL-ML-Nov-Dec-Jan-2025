@@ -1,0 +1,2246 @@
+What is EDA (Exploratory Data Analysis)?
+
+EDA (Exploratory Data Analysis) is the process of analyzing, summarizing, and visualizing data to understand its patterns, relationships, and problems before building any model.
+
+EDA is used to understand the data first before applying Machine Learning.
+
+Why EDA is Important?
+
+	Helps in Feature Selection
+        Detects Outliers
+	Improves Machine Learning Model Accuracy
+        Helps Business Decision Making
+        Understand Data Quality
+
+Machine learning models require important features.
+
+Before using any ML algorithm, we must know:
+
+What data is available?
+Are there missing values?
+Are there outliers?
+Which features are important
+Are there errors or duplicate records?
+Are there relationships between features?
+What patterns exist?
+
+_________________________________________________________________________________________________
+What We Do in EDA -
+
+1. Data Understanding
+
+df.head()
+df.info()
+df.describe()
+
+2. Data Cleaning -
+
+df.isnull().sum()
+
+df.fillna(method='ffill')
+
+Remove missing rows -
+
+df.dropna()
+
+Fill missing values -
+
+df["Age"].fillna(df["Age"].mean())
+
+Detecting Duplicate Data
+
+Check duplicates:
+
+df.duplicated().sum()
+
+Remove duplicates:
+
+df.drop_duplicates()
+
+Data Visualization
+
+Visualization helps identify hidden patterns.
+
+Histogram
+
+Used to see distribution.
+
+Box Plot
+
+Used to detect outliers.
+
+import seaborn as sns
+
+sns.boxplot(x=df["Salary"]) (It identifies:Extremely high values Extremely low values)
+_________________________________________________________________
+
+There are 3 different types of analysis in pandas -
+
+1. Univariate Analysis (Single Column) -
+
+ Univariate Analysis -
+
+“Uni” means one.
+
+Univariate analysis studies only one variable at a time.
+
+It helps to understand:-
+
+	Distribution
+	Spread of data
+	Outliers(errors)Extreme level data
+
+Chart - Histoplot
+
+example -
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Marks": [70, 80, 90, 85, 95, 60, 75]
+}
+
+df = pd.DataFrame(data)
+
+# Statistical summary-
+
+print(df["Marks"].describe())
+
+# Histogram
+plt.hist(df["Marks"])
+plt.title("Marks Distribution")
+plt.xlabel("Marks")
+plt.ylabel("Frequency")
+plt.show()
+
+Understand:
+
+Distribution
+Skewness
+Outliers
+__________________________________________________________________________________________
+2.Bivariate Analysis (Two Columns) -
+
+“Bi” means two.
+
+Bivariate analysis studies the relationship between two variables.
+
+It helps to understand:-
+
+	Correlation
+	Association
+	Relationship between variables
+
+
+Example -
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+data = {
+    "Hours_Studied": [2, 4, 6, 8, 10],
+    "Percentage": [50, 60, 75, 90, 95]
+}
+
+df = pd.DataFrame(data)
+
+# Correlation
+print(df.corr())
+
+# Scatter Plot
+plt.scatter(df["Hours_Studied"], df["Percentage"])
+plt.xlabel("Hours Studied")
+plt.ylabel("Percentage")
+plt.title("Study vs Percentage")
+plt.show()
+
+_______________________________________________________________________________
+
+3.Multivariate Analysis -(Multiple columns)
+
+“Multi” means many.
+
+Multivariate analysis studies more than two variables together.
+
+sns.heatmap(df.corr(), annot=True)
+
+Understand multiple relationships together
+
+Used to understand:
+
+	Complex relationships
+	Feature interactions
+	Impact of multiple variables
+
+Example -
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+data = {
+    "Hours": [2,4,6,8,10],
+    "Attendance": [60,70,80,90,95],
+    "Sleep": [5,6,7,8,7],
+    "Percentage": [50,60,75,90,95]
+}
+
+df = pd.DataFrame(data)
+
+# Correlation matrix
+print(df.corr())
+
+# Heatmap
+sns.heatmap(df.corr(), annot=True)
+
+plt.title("Correlation Heatmap")
+plt.show()
+
+
+
+Difference Between Them-
+
+Feature				Univariate			Bivariate				Multivariate
+Variables				1			2					More than 2
+Purpose				Understand one variable	      Relationship between two    	Relationship among many
+				Example	Marks			Hours vs Percentage		Hours + Sleep + 												Attendance vs Percentage
+Common Plots			Histogram			Scatter Plot			Heatmap
+ML Usage			Data understanding		Correlation checking		Feature interaction
+________________________________________________________________________________
+Variance & Standard Deviation -
+
+1. Variance (Measure of Spread)
+
+Variance tells us:
+
+How far data points are from the mean (average)
+
+
+Variance → measures spread of data
+Standard Deviation → measures average deviation from mean
+
+Important Point -
+
+Smaller variance/std → data is more consistent
+Larger variance/std → data is more spread out
+
+
+2. Standard Deviation
+
+Average actual distance from mean
+ 
+ 
+________________________________________________________________________________
+
+What is Skewness?
+
+Skewness tells you about the shape of your data distribution, specifically whether the data is symmetrical or tilted (skewed) to one side.
+
+Skewness measures the asymmetry of data distribution and helps us understand how values are spread around the mean
+
+Normal Distribution (No Skewness)
+Shape: Symmetrical (bell-shaped)
+Mean = Median = Mode
+
+2. Positive Skewness (Right Skewed) -
+	Relation -
+	Mean > Median
+
+Tail is on the right side
+Most values are small
+Few very large values (outliers)
+
+Most people earn less, few earn very high
+
+_________________________________________________________________________
+
+3. Negative Skewness (Left Skewed) -
+
+	Relation
+	Mean < Median
+
+Tail is on the left side -
+
+Most values are high
+Few very low values
+
+4. Normal Dustribution - 
+     Relation
+     Mean=Median=Mode
+
+
+Output Example -
+
+0 → Normal
+> 0 → Positive skew
+< 0 → Negative skew
+
+Skeweness formula - E(summation)(xi-x(bar)3/n*standard derivation
+
+Example Dataset -
+
+data = [2, 4, 6, 8, 20]
+
+Step 1: Find Mean
+
+X(bar) = 2+4++8+20/5 Mean =8
+
+Step 2: Find Standard Deviation
+
+Step 3: Apply Skewness Formula
+
+Skewness=nσ3/∑(xi​−xˉ)3​
+
+_________________________________________________________________________________
+
+4. What is Kurtosis?
+
+Explanation
+
+Kurtosis measures the peakedness or flatness of the data distribution.
+
+High kurtosis → sharp peak
+Low kurtosis → flat distribution
+_______________________________________________________________
+What is a Correlation Heatmap?
+
+A correlation heatmap is a visual representation of relationships between numerical variables in a dataset. It shows how strongly variables are related to each other using colors.
+
+
+What is Correlation?
+
+Correlation measures the relationship between two variables.
+
++1 → Strong positive relationship (both increase together)
+0 → No relationship
+-1 → Strong negative relationship (one increases, other decreases)
+
+Example:
+
+Income ↑ → Loan Approval ↑ → Positive correlation
+
+When Income increases, the chances of Loan Approval also increase.
+
+Loan Amount ↑ → Approval ↓ → Negative correlation (possible)
+
+When Loan Amount increases, chances of Loan Approval decrease
+
+Light color → Higher correlation
+Dark color → Lower correlation
+
+Because every variable is perfectly related to itself.
+
+Math ↔ Math	1
+Science ↔ Science 1
+
+Example values:
+
+0.90
+0.95
+0.99
+
+These are strong positive correlations.
+
+
+Example:
+
+More absences → Lower marks
+
+Then correlation becomes negative.
+
+Example:
+
+-0.80
+
+________________________________________________________________________
+What is a Heatmap?
+
+A heatmap uses colors to represent values:
+
+🔴 Red → Strong positive correlation
+🔵 Blue → Strong negative correlation
+⚪ Light color → Weak or no correlation
+
+______________________________________________________________________
+IQR - Interquartile Range (IQR), which helps in understanding data spread and detecting outliers. 
+
+  6  8 10 20 30 40 50 60 70 80 99 120 130 
+
+ 
+
+Ignores extreme values (outliers)
+
+What is Quartile?
+
+Quartiles divide your data into 4 equal parts.
+
+Quartile	Meaning
+
+Q1 (25%)	25% of data lies below this
+
+Q2 (50%)	Median
+
+Q3 (75%)	75% of data lies below this
+
+
+Q1 = df["LoanAmount"].quantile(0.25)
+
+Value below which 25% data lies
+
+
+Q3 = df["LoanAmount"].quantile(0.75)
+
+Value below which 75% data lies
+
+What is IQR?
+
+IQR = Q3 - Q1
+
+IQR = Range of middle 50% data
+_____________________________________________________________________
+Example
+
+Dataset:
+
+2, 4, 6, 8, 10, 12, 14, 16
+
+Step-by-step:
+
+Sorted data (already sorted)
+
+Find Median (Q2):
+
+Q2 = (8 + 10) / 2 = 9
+
+Lower half:
+
+2, 4, 6, 8
+
+Q1 = (4 + 6) / 2 = 5
+
+Upper half:
+
+10, 12, 14, 16
+
+Q3 = (12 + 14) / 2 = 13
+
+4. Calculate IQR
+
+IQR = Q3 - Q1 = 13 - 5 = 8
+
+Lower Bound = Q1 - 1.5 * IQR
+Upper Bound = Q3 + 1.5 * IQR
+
+_________________________________________________________________________________________
+Example of All Statistics Methods using python code -
+
+Example -
+
+
+import pandas as pd
+import statistics
+import numpy as np
+
+# Sample Data
+data = [2, 4, 4, 4, 5, 5, 7, 9]
+
+# Convert into Pandas Series
+s = pd.Series(data)
+
+
+# MEAN
+
+mean_value = s.mean()
+print("Mean:", mean_value)
+
+
+# MEDIAN
+
+median_value = s.median()
+print("Median:", median_value)
+
+# MODE
+
+mode_value = s.mode().tolist() #returns a Pandas Series object, not a normal Python list.
+print("Mode:", mode_value)
+
+
+# VARIANCE
+
+variance_value = s.var()
+print("Variance:", variance_value)
+
+
+# STANDARD DEVIATION
+
+std_value = s.std()
+print("Standard Deviation:", std_value)
+
+# SKEWNESS
+
+skewness_value = s.skew()
+print("Skewness:", skewness_value)
+
+
+# KURTOSIS
+
+kurtosis_value = s.kurt()
+print("Kurtosis:", kurtosis_value)
+
+
+# QUARTILES
+
+Q1 = s.quantile(0.25)
+Q2 = s.quantile(0.50)
+Q3 = s.quantile(0.75)
+
+print("Q1:", Q1)
+print("Q2 (Median):", Q2)
+print("Q3:", Q3)
+
+# INTER QUARTILE RANGE (IQR)
+
+IQR = Q3 - Q1
+
+print("Inter Quartile Range (IQR):", IQR)
+
+________________________________________________________________
+What is Correlation?
+
+Correlation is a statistical concept that shows:
+
+Direction (positive / negative)
+
+Strength (weak / strong)
+
+Correlation Value Range:
+
+Value	Meaning
++1	Perfect positive relationship
+0	No relationship
+-1	Perfect negative relationship
+
+Attendance vs Performance Correlation: 0.85
+
+Meaning:
+
+0.85 → Strong Positive Correlation
+
+As attendance increases, marks also increase
+
+Positive Correlation (> 0)
+Students attending more classes score higher
+
+ Negative Correlation (< 0)
+Rare case: more attendance but lower marks
+
+Zero Correlation (~0)
+Attendance has no impact on marks
+
+
+______________________________________________________________________________________________________________
+
+What is Feature Engineering in Machine Learning?
+
+
+Feature Engineering is the process of creating, transforming, and selecting features (input variables) from raw data to improve the performance of a machine learning model.
+
+ In simple words:
+
+“Convert raw data into useful data for better predictions.”
+
+__________________________________________________________________________________-
+
+Feature Extraction -
+
+Feature Extraction is the process of transforming raw data into meaningful features that can be used by machine learning models.
+
+It reduces complexity and helps models learn better.
+
+Why it is needed?
+
+. Raw data is often unstructured (text, images, audio)
+
+. Models need numerical and meaningful inputs
+
+. Improves accuracy and performance
+
+1. Text Data
+
+Convert text → numbers
+
+Example 1 -
+
+Using Count Vectorizer
+from sklearn.feature_extraction.text import CountVectorizer
+text = ["I love ML", "ML is amazing"]
+cv = CountVectorizer()
+result = cv.fit_transform(text)
+print(result.toarray())
+
+
+2. Date Feature Extraction -
+
+df["Year"] = df["Date"].dt.year
+df["Month"] = df["Date"].dt.month
+
+_____________________________________________________________________________________________--
+
+Example 2
+
+
+from sklearn.feature_extraction.text import CountVectorizer
+
+documents = [
+    "I love machine learning",
+    "Machine learning is fun",
+    "I love coding",
+    "Coding is fun and exciting"
+]
+
+vectorizer = CountVectorizer()
+       
+X = vectorizer.fit_transform(documents)
+feature_names = vectorizer.get_feature_names_out()
+data_array = X.toarray()
+print("Vocabulary (Words):")
+print(feature_names)
+print("\n Document-Term Matrix:")
+print(data_array)
+
+
+Sparse Matrix -Sparse matrix stores only non-zero values to save memory, instead of storing all values like a dense matrix.
+
+	Text data (like CountVectorizer) - mostly zeros
+	Huge datasets - millions of columns
+	Sparse matrix = fast + memory efficient
+
+
+
+Example 3
+
+from sklearn.feature_extraction import DictVectorizer
+
+data = [
+    {'age': 25, 'city': 'Pune'},
+    {'age': 30, 'city': 'Mumbai'},
+    {'age':45,  'city':'Pune'}
+]
+
+v = DictVectorizer(sparse=false)   # default
+feature_matrix = v.fit_transform(data)
+feature_names = v.get_feature_names_out()
+print(features_names)
+print(feature_matrix)
+
+
+
+__________________________________________________________________________________
+2. Feature Transformation---
+
+      a. Feature Scaling 
+      b. Feature Encoding
+
+
+Feature Scaling is the process of bringing all features to the same scale.
+
+Important because some models are sensitive to feature magnitude.
+
+
+Why it is needed?
+
+Example:
+
+Salary	Experience   bonus      deptno    --- 2*3  2300000*456789--- Model 5 digit 0 to 1
+20000	2             230       33      --- 20000 -- 0.4
+80000	1           234       45  
+
+Salary dominates due to large values → model becomes 
+
+______________________________________________________________________________________________-
+
+Types of Feature Scaling
+
+1. Standardization (Z-score Scaling)
+
+formula - x - mean/standard dervivation
+
+Used In -Logistic Regression, SVM
+
+
+
+Example -
+
+from sklearn.preprocessing import StandardScaler
+import pandas as pd
+
+data = pd.DataFrame({
+    "Salary": [20000, 50000, 80000, 40000, 70000]--std - 21354  mean -52000
+})
+
+scaler = StandardScaler()
+scaled_data = scaler.fit_transform(data)
+
+print(scaled_data)
+______________________________________________________________________________________________________
+
+
+2. Min-Max Scaling (Normalization) - Min-Max Scaling is a feature scaling technique that transforms data into a fixed range, usually:
+
+0 to 1.Values always lie between 0 and 1
+
+formula -  X = value - min/max-min
+
+Used in:
+	Neural Networks
+	Deep Learning
+	Image processing
+
+
+
+When to Use?
+
+Use Min-Max Scaling when:
+
+	Data is not normally distributed
+	You need values in a fixed range (0–1)
+	Used in:
+	Neural Networks
+	Deep Learning
+	Image processing
+
+When to Use What?
+
+Use Feature Extraction:
+
+	Text data (NLP)
+	Image processing
+	Feature creation from date/time
+
+Use Feature Scaling:
+
+	Distance-based models:
+	KNN
+	K-Means
+	Gradient-based models:
+	Linear Regression
+	Logistic Regression
+
+Example -
+
+from sklearn.preprocessing import StandardScaler, MinMaxScaler
+import numpy as np
+
+data = np.array([[40], [50], [60], [70], [80]])
+
+# Z-Score Scaling
+standard_scaler = StandardScaler()
+z_scaled = standard_scaler.fit_transform(data)
+
+print("Z-Score Scaling:")
+print(z_scaled)
+
+# Min-Max Scaling
+minmax_scaler = MinMaxScaler()
+minmax_scaled = minmax_scaler.fit_transform(data)
+
+print("\nMin-Max Scaling:")
+print(minmax_scaled)
+
+
+_____________________________________________________________________________________________________________________________________
+
+Feature Selection -
+
+
+Feature Selection is the process of selecting the most important and relevant features (columns) from a dataset while removing unnecessary or less useful ones.
+
+Feature Selection means choosing the most important features (columns) from your dataset and removing irrelevant ones.
+
+Goal:
+
+Improve model accuracy
+Reduce overfitting
+Reduce computation time
+
+In simple words:
+
+“Keep useful data, remove useless data.”
+
+“Feature selection is the process of selecting the most relevant features from a dataset using methods like correlation, chi-square, or model-based importance.”
+
+Why Feature Selection is Important?
+
+	Improves model accuracy
+
+	Reduces overfitting
+
+	Decreases training time
+
+	Makes model simpler and faster
+
+	Removes noise (irrelevant data)
+
+Before Feature Selection:
+
+Age	Salary	Name	ID	Experience
+
+Columns like Name, ID are not useful for prediction
+
+After Feature Selection:
+
+| Age | Salary | Experience |
+
+Only important features are kept
+
+ Simple Analogy -
+
+Imagine you are selecting players for a cricket team 
+
+Many players available - features
+
+You pick only best performers → feature selection
+
+_______________________________________________________________________________
+
+Example - Feature Selection
+
+import pandas as pd
+
+data = pd.DataFrame({
+    'Age': [25, 30, 45, 35, 50],
+    'Salary': [20000, 30000, 50000, 40000, 60000],
+    'Experience': [1, 3, 10, 5, 12],
+    'City': ['Pune', 'Mumbai', 'Delhi', 'Pune', 'Delhi'],
+    'Purchased': [0, 1, 1, 0, 1]
+})
+
+Target variable = Purchased
+
+Features = Age, Salary, Experience, City
+
+
+Method 1: Correlation (Filter Method)
+
+print(data.corr(numeric_only=True))
+
+Interpretation:
+
+Salary & Experience - strong relation
+Age - less important
+
+So we select:
+selected_features = ['Salary', 'Experience']
+
+
+_______________________________________________________________________________________________________________________________
+
+Method 2: Chi-Square Test (for categorical data) -It is using a statistical test to check:
+Observed values  vs  Expected values
+
+
+from sklearn.feature_selection import SelectKBest, chi2
+from sklearn.preprocessing import LabelEncoder
+
+# Convert categorical datas
+
+le = LabelEncoder()
+
+data['City'] = le.fit_transform(data['City'])
+
+X = data[['Age', 'Salary', 'Experience', 'City']]
+y = data['Purchased']
+
+selector = SelectKBest(score_func=chi2, k=2) //k=2 Select top 2 best features only
+                                            // score_func=chi2-	Use Chi-Square test to rank features
+X_new = selector.fit_transform(X, y)
+
+print(selector.scores_)
+
+______________________________________________________________________________________________________________
+
+Method 3: Feature Importance (Tree-Based)(It is an ensemble method that combines multiple algorithms.)
+                                          RandomForestClassifier from scikit-learn is not a single algorithm.
+                                          Main Algorithms Used Behind the Scene Decision Trees 
+
+
+from sklearn.ensemble import RandomForestClassifier
+
+model = RandomForestClassifier()
+model.fit(X, y)
+
+print(model.feature_importances_)
+
+_________________________________________________________________________________________________
+Explanation -
+
+What is SelectKBest?
+
+It selects the top K most important features based on a scoring method.
+
+K = number of features to keep
+
+score_func = method to calculate importance
+
+What Chi-Square Does?
+
+It checks how strongly each feature is related to the target variable (y)
+
+High score → strong relationship 
+Low score → weak relationship 
+
+
+"score_func=chi2 uses the Chi-Square test to measure the relationship between features and target, and k=2 selects the top 2 features with highest scores"
+_______________________________________________________________________________________________
+
+
+Feature Selection vs Feature Extraction
+
+Feature Selection	       		        Feature Extraction
+
+Selects existing features			Creates new features
+
+Removes unnecessary columns			Transforms data
+
+Easy to interpret	                         Harder to interpret
+
+
+_____________________________________________________________________________
+How to Convert Categorical Data (Encoding) --
+
+Machine Learning models need numbers, so we convert categories → numeric:
+
+1. Label Encoding - Converts each category into a unique number
+             
+
+	Numbers are assigned automatically
+	Based on alphabetical order
+        Bast for ordinal data
+
+from sklearn.preprocessing import LabelEncoder
+
+le = LabelEncoder()
+df["Gender"] = le.fit_transform(df["Gender"])
+
+
+Example -
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+
+data = pd.DataFrame({
+    'City': ['Pune', 'Mumbai', 'Delhi', 'Pune', 'Delhi']
+})
+
+le = LabelEncoder()
+
+data['City_Label'] = le.fit_transform(data['City'])
+
+print(data)
+
+_____________________________________________________________________________________________
+
+2. One-Hot Encoding -Converts category into binary columns (0/1)-- 
+
+Arrange all columns in alphabetically order.Creates separate binary columns for each category.
+
+It is best for nominal data
+
+
+import pandas as pd
+
+data = pd.DataFrame({
+    "Color": ["Red", "Blue", "Green", "Red"]
+})
+
+encoded_data = pd.get_dummies(data)  #pd.get_dummies() is a function in pandas used to perform One-Hot Encoding on categorical data.
+
+				     It converts categorical/text values into multiple binary (0 and 1) columns.
+
+print(encoded_data)
+__________________________________________________________________________________________________
+
+Frequency Encoding -
+
+Frequency Encoding is a feature encoding technique in Machine Learning where each category is replaced with its frequency (count) in the dataset.
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+
+# Create dataset
+data = pd.DataFrame({
+    "City": ["Pune", "Mumbai", "Pune", "Delhi", "Mumbai", "Pune"]
+})
+
+print("Original Data:")
+print(data)
+
+# Frequency Encoding
+frequency_map = data["City"].value_counts().to_dict()
+
+print("\nFrequency Map:")
+print(frequency_map)
+
+# Replace categories with frequencies
+data["City_Encoded"] = data["City"].map(frequency_map)
+
+print("\nEncoded Data:")
+print(data)
+
+
+______________________________________________________________________________________________________
+
+Multiple Linear Regression -
+
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+# Sample data
+data = pd.DataFrame({
+    'Experience': [1, 2, 3, 4, 5],
+    'Education': [1, 2, 2, 3, 3],
+    'Salary': [15000, 20000, 25000, 30000, 35000]
+})
+
+# Features and target
+X = data[['Experience', 'Education']]
+y = data['Salary']
+
+# Split data (80% train, 20% test)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Predict on test data
+y_pred = model.predict(X_test)
+
+print("Actual:", list(y_test))
+print("Predicted:", y_pred)
+
+______________________________________________________________________________
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+# Sample dataset
+data = pd.DataFrame({
+    'Experience': [1, 2, 3, 4, 5],
+    'Education': [1, 2, 2, 3, 3],
+    'Salary': [15000, 20000, 25000, 30000, 35000]
+})
+
+# Features and target
+X = data[['Experience', 'Education']]
+y = data['Salary']
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+
+exp = float(input("Enter Experience (years): "))
+edu = float(input("Enter Education level: "))
+
+user_data = pd.DataFrame([[exp, edu]], columns=['Experience', 'Education'])
+
+# Prediction
+prediction = model.predict(user_data)
+
+print("Predicted Salary:", prediction[0]) 
+__________________________________________________________________________________________-
+
+What is Mean Squared Error (MSE)?
+
+MSE measures how far your predicted values are from actual values (on average).
+
+MSE=1/N​∑(yactual​−ypredicted​)2
+
+It calculates:
+
+Difference (error)
+Square it
+Take average
+
+You have:
+
+Actual: [50, 75]
+
+Predicted: [50, 80]
+
+Step 1: Find errors 
+
+50 - 50 = 0
+75 - 80 = -5
+
+Step 2: Square errors
+
+0² = 0
+(-5)² = 25
+
+Step 3: Average
+
+MSE = (0 + 25) / 2 = 12.5
+
+Mean Squared Error = 12.5--  
+________________________________________________________________________________________________________________
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score, mean_squared_error
+from sklearn.preprocessing import StandardScaler
+import joblib
+
+# ==============================
+# 2. Create Dataset (Sample Data)
+# ==============================
+data = pd.DataFrame({
+    'Area': [1000, 1500, 2000, 2500, 3000, 3500],
+    'Bedrooms': [2, 3, 3, 4, 4, 5],
+    'Bathrooms': [1, 2, 2, 3, 3, 4],
+    'Location': ['Pune', 'Mumbai', 'Pune', 'Mumbai', 'Pune', 'Mumbai'],
+    'Price': [50, 75, 100, 130, 150, 180]  # in lakhs
+})
+
+print("Dataset:\n", data)
+
+# ==============================
+# 3. Preprocessing
+# ==============================
+
+# Convert categorical data (Location) into numerical
+data = pd.get_dummies(data, columns=['Location'], drop_first=True)
+
+'''
+pd.get_dummies() is used to convert categorical variables into numerical using one-hot encoding.
+drop_first=True is used to remove one dummy variable to avoid multicollinearity.
+'''
+
+print("\nAfter Encoding:\n", data)
+
+# ==============================
+# 4. Define Features & Target
+# ==============================
+X = data.drop('Price', axis=1)
+y = data['Price']
+
+# ==============================
+# 5. Train-Test Split
+# ==============================
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# ==============================
+# 6. Feature Scaling (Optional)
+# ==============================
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# ==============================
+# 7. Train Model
+# ==============================
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# ==============================
+# 8. Model Parameters
+# ==============================
+print("\nIntercept:", model.intercept_)
+print("Coefficients:", model.coef_)
+
+# ==============================
+# 9. Predictions
+# ==============================
+y_pred = model.predict(X_test)
+
+print("\nPredicted Values:", y_pred)
+print("Actual Values:", list(y_test))
+
+# ==============================
+# 10. Model Evaluation
+# ==============================
+print("\nR2 Score:", r2_score(y_test, y_pred))
+print("Mean Squared Error:", mean_squared_error(y_test, y_pred))
+
+# ==============================
+# 11. Predict New Data
+# ==============================
+# Format: [Area, Bedrooms, Bathrooms, Location_Mumbai]
+# (Location_Mumbai = 1 if Mumbai, 0 if Pune)
+
+new_house = [[2200, 3, 2, 0]]  # Pune house
+
+new_house_scaled = scaler.transform(new_house)
+predicted_price = model.predict(new_house_scaled)
+
+print("\nPredicted Price for new house:", predicted_price[0], "lakhs")
+
+
+
+''''
+1. Intercept (model.intercept_)
+
+It is the starting value of y when all inputs = 0
+
+Example
+Intercept: 10
+
+Meaning:
+
+If Area = 0, Bedrooms = 0, Bathrooms = 0
+Price = 10 (base price)
+
+2. Coefficients (model.coef_)
+
+These show how much each feature affects the output
+
+Example Output -
+
+Coefficients: [0.05, 10, 5]
+
+Assume:
+
+Area → 0.05
+Bedrooms → 10
+Bathrooms → 5
+
+Area = 0.05
+If area increases by 1 unit → price increases by 0.05
+Bedrooms = 10
+Adding 1 bedroom → price increases by 10
+Bathrooms = 5
+Adding 1 bathroom → price increases by 5
+'''
+
+__________________________________________________________________________________
+
+Logistics Regression -
+
+# ============================================
+# STUDENT PASS/FAIL PREDICTION
+# ============================================
+
+# 1. Import Libraries
+import pandas as pd
+import numpy as np
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+
+
+# 2. Create Dataset (500 Students)
+
+np.random.seed(42)
+
+data_size = 500
+
+data = pd.DataFrame({
+    'Study_Hours': np.random.randint(1, 10, data_size),
+    'Attendance': np.random.randint(50, 100, data_size),
+    'Previous_Score': np.random.randint(30, 100, data_size)
+})
+
+
+
+# 3. Create Target Variable (Pass/Fail Logic)
+
+data['Pass'] = (
+    (data['Study_Hours'] > 5).astype(int) +
+    (data['Attendance'] > 75).astype(int) +
+    (data['Previous_Score'] > 50).astype(int)
+)
+
+# If at least 2 conditions satisfied → Pass
+data['Pass'] = (data['Pass'] > 1).astype(int)  
+
+# Score			Result
+#0 or 1			Fail (0)
+#2 or 3			Pass (1)
+
+Student 1:
+Score = 3 → Pass (1) 
+Student 2:
+Score = 2 → Pass (1) 
+Student 3:
+Score = 0 → Fail (0) 
+
+
+
+# 4. Split Features & Target
+
+X = data[['Study_Hours', 'Attendance', 'Previous_Score']]
+y = data['Pass']
+
+
+
+# 5. Train-Test Split
+# ============================================
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    stratify=y,
+    random_state=42
+)
+
+stratify=y -Now split will maintain same ratio:
+
+Train:
+Pass = 64
+Fail = 16   (80:20)
+Test:
+Pass = 16
+Fail = 4    (80:20)
+Perfect balance
+
+Why is this important?
+
+Because:
+
+Model learns from balanced data
+Testing becomes realistic
+Metrics like precision/recall become correct
+
+If test data has:
+
+Only Pass students
+No Fail students
+
+Then:
+
+Model cannot learn properly
+Evaluation becomes wrong
+
+
+# 6. Feature Scaling
+# ============================================
+scaler = StandardScaler()
+
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+
+# 7. Train Model
+# ============================================
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+
+
+# 8. Prediction
+# ============================================
+y_pred = model.predict(X_test)
+
+
+# 9. Evaluation
+# ============================================
+print("\nAccuracy:", accuracy_score(y_test, y_pred))
+
+print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
+
+print("\nClassification Report:\n", classification_report(y_test, y_pred))
+
+
+
+# 10. Predict New Student
+# ============================================
+new_student = pd.DataFrame({
+    'Study_Hours': [7],
+    'Attendance': [80],
+    'Previous_Score': [60]
+})
+
+new_student_scaled = scaler.transform(new_student)
+
+prediction = model.predict(new_student_scaled)
+
+print("\nPrediction (0=Fail, 1=Pass):", prediction[0])
+
+[[Fail Correct, Fail Wrong],
+ [Pass Wrong, Pass Correct]]
+
+____________________________________________________________________________________________________________________
+accuracy - (Correct Predictions) / (Total Predictions) -- (TP+TN/5)
+
+Example -
+
+Actual:    [1, 0, 1, 1, 0]   ---
+Predicted: [1, 0, 1, 0, 0]
+
+
+Correct = 4 Total = 5
+
+Accuracy = 4/5 = 0.8 (80%)
+
+_____________________________________________________________________________________________________________-
+Precision = TP / (TP + FP) - Out of all predicted Pass, how many were actually Pass?
+ 
+[[38  7]          52 / 52+7  == 0.88
+ [ 3 52]]
+
+Recall = TP / (TP + FN)  - Out of all actual Pass students, how many did we correctly detect?
+
+   52/52+3 == 0.94
+
+F1-Score = 2 * (Precision * Recall) / (Precision + Recall) -Balance between precision and recall
+
+        2 * (0.88 * 0.94)/  (0.88 +0.94) == 1.9 / 0.9
+
+Why needed?
+
+If precision is high but recall is low 
+
+If recall is high but precision is low 
+
+F1 balances both 
+
+_______________________________________________________________________________________
+Classification Report -
+
+Metric					Meaning
+
+Precision				How correct predictions are
+
+Recall					How many actual cases found
+
+F1 Score				Balance
+
+
+CLASSIFICATION REPORT -
+
+classification_report(y_test, y_pred)
+
+Output looks like:
+
+              precision recall f1-score support
+
+Fail (0)        0.88     0.80     0.84      50
+
+Pass (1)        0.82     0.90     0.86      50
+
+D. SUPPORT
+
+Number of actual samples in each class
+
+Fail → 50 students
+Pass → 50 students
+______________________________________________________________________________________________________
+
+
+confusion matrix - [[TN  FP]
+                    [FN  TP]]
+
+TN	True Negative (correct Fail)
+TP	True Positive (correct Pass)
+FP	False Positive (wrong Pass)
+FN	False Negative (missed Pass)
+
+What is it?
+
+A table that shows:
+
+Correct predictions
+Wrong predictions
+Type of errors
+
+Example -
+
+[[40 10]
+ [5  45]]               pass==fail-false                  pass==pass -- true
+
+			Predicted Fail			Predicted Pass
+
+Actual Fail		40 (TN)				10 (FP)
+ 
+Actual Pass	        5 (FN) 				45 (TP)
+
+
+
+
+
+Interpretation -
+
+40 students correctly predicted Fail 
+45 students correctly predicted Pass 
+10 students wrongly predicted Pass 
+5 students wrongly predicted Fail 
+
+FN (False Negative) is dangerous
+_____________________________________________________________________________________
+HOW TO JUDGE YOUR MODEL -
+
+Good Model -
+
+Accuracy ≥ 80%
+
+Precision ≥ 0.8
+
+Recall ≥ 0.8
+
+F1 ≥ 0.8
+
+Low FP & FN
+
+
+Bad Model -
+
+Accuracy high but recall low 
+
+Too many FN 
+
+Precision = 0 
+
+
+Interview Answer (Very Important)
+
+If asked:
+
+“Explain model evaluation”
+
+You can say:
+
+“I evaluate my model using accuracy, confusion matrix, and classification report. Accuracy gives overall performance, confusion matrix shows exact errors, and precision, recall, and F1-score help me understand prediction quality, especially for each class.”
+
+__________________________________________________________________________________________________________________________________
+Step 1: Given Confusion Matrix
+
+Let’s take this example:
+
+[[50 10]     Identify Values- [TN  FP]
+ [5  35]]                     [FN  TP]
+
+Step 3: Total Values
+
+Total = TN + FP + FN + TP
+      = 50 + 10 + 5 + 35
+      = 100
+
+
+Step 4: Accuracy Calculation -
+
+Formula:
+
+Accuracy = (TP + TN) / Total
+
+Accuracy = (35 + 50) / 100 = 85 / 100 = 0.85
+
+
+Step 5: Precision Calculation (for Pass = 1) -
+
+Formula:
+
+Precision = TP / (TP + FP)
+
+Calculation:
+
+Precision = 35 / (35 + 10)
+          = 35 / 45
+          = 0.77
+
+Step 6: Recall Calculation -
+
+Formula:
+
+Recall = TP / (TP + FN)
+
+Calculation:
+
+Recall = 35 / (35 + 5)
+       = 35 / 40
+       = 0.875
+
+
+Step 7: F1 Score Calculation -
+
+Formula:
+
+F1 = 2 * (Precision * Recall) / (Precision + Recall)
+
+Calculation:
+
+F1 = 2 * (0.77 * 0.88) / (0.77 + 0.88)
+   = 2 * (0.6776) / 1.65
+   = 1.3552 / 1.65
+   = 0.82
+
+
+Step 8: Interpretation (VERY IMPORTANT)
+
+What does this tell us?
+
+Accuracy = 85% → Good overall 
+
+Precision = 77% → Some wrong “Pass” predictions 
+
+Recall = 88% → Good at detecting Pass students 
+
+F1 = 82% → Balanced model 
+
+_________________________________________________________________________________________
+
+What is Naive Bayes?
+
+Naive Bayes Algorithm in Machine Learning
+
+Naive Bayes is a supervised machine learning classification algorithm based on Bayes' Theorem. It is called "naive" because it assumes that all features are independent of each other.
+
+It is commonly used for:
+
+	Email Spam Detection
+	Text Classification
+	Document Categorization
+	Medical Diagnosis
+
+Bayes' Theorem -
+
+P(A|B) = P(B|A) x P(A)/P(B)
+
+
+Types of Naive Bayes -
+
+1. Gaussian Naive Bayes → for continuous data
+
+2. Multinomial Naive Bayes → Used for text classification with word frequencies.(Spam Detection)
+
+3. Bernoulli Naive Bayes → for binary data (0/1)
+________________________________________________________________________________________________
+
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+
+data = pd.DataFrame({
+    'Hours_Study': [1, 2, 3, 4, 5, 6, 7, 8],
+    'Attendance': [50, 60, 65, 70, 75, 80, 85, 90],
+    'Pass': [0, 0, 0, 1, 1, 1, 1, 1]
+})
+
+
+# 3. Split Features & Target
+
+X = data[['Hours_Study', 'Attendance']]
+y = data['Pass']
+
+# 4. Train-Test Split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,   # 25% test data
+    random_state=42
+)
+
+
+# 5. Train Model
+
+model = GaussianNB()
+model.fit(X_train, y_train)
+
+# 6. Predictions
+y_pred = model.predict(X_test)
+
+
+# 7. Evaluation
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("\nClassification Report:\n", classification_report(y_test, y_pred))
+
+
+# 8. Test with New Data
+
+new_data = [[5, 78]]  # 5 hours study, 78% attendance
+prediction = model.predict(new_data)
+
+print("\nPrediction for new student:", "Pass" if prediction[0] == 1 else "Fail")
+
+___________________________________________________________________________________________
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+
+data = pd.DataFrame({
+    'email': [
+        "Free money now",
+        "Win a lottery",
+        "Hello friend how are you",
+        "Let's meet tomorrow",
+        "Claim your free prize",
+        "Important project meeting",
+        "Earn money fast",
+        "Lunch at 1 pm"
+    ],
+    'label': [1, 1, 0, 0, 1, 0, 1, 0]  # 1 = Spam, 0 = Not Spam
+})
+
+# 3. Split Features & Target
+
+X = data['email']
+y = data['label']
+
+
+# 4. Convert Text to Numbers
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(X)
+
+
+# 5. Train-Test Split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,
+    random_state=42
+)
+
+
+# 6. Train Model
+
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+
+# 7. Predictions
+
+y_pred = model.predict(X_test)
+
+# 8. Evaluation
+
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("\nClassification Report:\n", classification_report(y_test, y_pred))
+
+# 9. Test with New Email
+
+new_email = ["Congratulations! You won free cash"]
+new_email_vec = vectorizer.transform(new_email)
+
+prediction = model.predict(new_email_vec)
+
+print("\nPrediction:", "Spam" if prediction[0] == 1 else "Not Spam")
+
+___________________________________________________________________________________________
+
+1. True Positive (TP)
+
+Model predicted Spam
+Actually it is Spam
+
+Correct prediction 
+
+2. True Negative (TN)
+
+Model predicted Not Spam
+Actually it is Not Spam
+
+Correct prediction 
+
+3. False Positive (FP)
+Model predicted Spam
+Actually it is Not Spam
+
+Wrong  (also called Type 1 Error)
+
+4. False Negative (FN)
+
+Model predicted Not Spam
+Actually it is Spam
+
+Wrong  (also called Type 2 Error)
+
+__________________________________________________________________________________________
+Decision Tree -
+
+A Decision Tree is a popular supervised machine learning algorithm used for both classification and regression tasks. It works like a flowchart where each decision leads to a final outcome.
+
+2. Types of Decision Trees -
+
+a. Classification Tree -
+
+	Output is category (Yes/No, Spam/Not Spam)
+
+b.Regression Tree -
+
+	Output is numeric value (Price, Marks)
+ 
+  
+Key Concepts -
+
+Entropy (Impurity Measure) -
+
+	Measures randomness in data
+	Formula:∑pi​log2​p​
+
+
+If entropy = 0 → Pure data
+If entropy = high → Mixed data
+
+
+2. Information Gain -
+
+    Used to select the best feature for splitting
+
+    IG=Entropy(parent)−∑Weighted Entropy(children)
+
+Algorithm Used -
+
+	ID3(Iterative Dichotomizer) Algorithm (Important)
+
+Steps:
+
+	Calculate entropy of dataset
+	Calculate information gain for each feature
+	Choose feature with highest gain
+	Split dataset
+	Repeat until:
+	All data is pure OR
+	No features left
+
+________________________________________________________________________________________________________________-
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.preprocessing import LabelEncoder
+from sklearn import tree
+import matplotlib.pyplot as plt
+
+
+data = {
+    'Outlook': ['Sunny', 'Sunny', 'Overcast', 'Rain', 'Rain', 'Rain', 'Overcast', 'Sunny'],
+    'Temperature': ['Hot', 'Hot', 'Hot', 'Mild', 'Cool', 'Cool', 'Cool', 'Mild'],
+    'Play': ['No', 'No', 'Yes', 'Yes', 'Yes', 'No', 'Yes', 'No']
+}
+
+df = pd.DataFrame(data)
+
+# 2. Encode Categorical Datale_outlook = LabelEncoder()   #Label Encoding Since machine learning models need numbers:
+
+le_temp = LabelEncoder()
+le_play = LabelEncoder()
+le_outlook = LabelEncoder()
+
+df['Outlook'] = le_outlook.fit_transform(df['Outlook'])
+df['Temperature'] = le_temp.fit_transform(df['Temperature'])
+df['Play'] = le_play.fit_transform(df['Play'])
+
+
+# 3. Features & Target
+
+X = df[['Outlook', 'Temperature']]
+y = df['Play']
+
+
+# 4. Train ID3 Model (Entropy)
+
+model = DecisionTreeClassifier(criterion='entropy')  #This makes the model behave like ID3
+						      Uses Information Gain
+model.fit(X, y)
+
+# 5. Predict Example
+
+# Example: Outlook=Sunny, Temperature=Hot
+sample = [[le_outlook.transform(['Sunny'])[0],     #Converts categorical value → numerical value
+           le_temp.transform(['Hot'])[0]]]         # [0] -transform() returns a list/array
+							  We need only the value inside it [2] → 2
+
+                                                   # why [[]] - Model expects 2D array
+
+prediction = model.predict(sample)
+
+print("Prediction:", le_play.inverse_transform(prediction))  #Convert Back to Original Label Model gives numeric output: 0 we want "No"											"No"
+
+# 6. Visualize Tree
+
+plt.figure(figsize=(8,6))
+tree.plot_tree(model,
+               feature_names=['Outlook', 'Temperature'],
+               class_names=['No', 'Yes'],
+               filled=True)
+
+plt.show()
+
+____________________________________________________________________________________________________________________
+Random Forest in Machine Learning -
+
+A Random Forest is an ensemble learning algorithm that builds multiple decision trees and combines their predictions.
+
+Advantages -
+
+	a.Reduces overfitting (compared to decision tree)
+	b.High accuracy
+	c.Works well with large datasets
+
+Real-World Use Cases -
+
+	a.Fraud detection
+	b.Medical diagnosis
+	c.Recommendation systems
+	d.Credit scoring
+
+Instead of relying on one tree (which may overfit), it:
+
+	Creates many trees
+	Trains them on random subsets of data
+	Takes majority voting (classification) or average (regression)
+
+1. Simple Intuition
+
+Imagine asking 10 different experts (decision trees):
+
+7 say “Pass”
+3 say “Fail”
+
+Final Answer = Pass (majority vote)
+
+Example -
+
+from sklearn.ensemble import RandomForestClassifier
+import pandas as pd
+
+# Dataset
+df = pd.DataFrame({
+    "Hours": [1,2,3,4,5],
+    "Pass": [0,0,1,1,1]
+})
+
+X = df[["Hours"]]
+y = df["Pass"]
+
+# Model
+model = RandomForestClassifier(n_estimators=5, random_state=42)   # n_estimators → number of trees
+								    max_depth → tree depth
+								    random_state → reproducibility(Getting the same result every time you run the same code 								    with the same data.)
+model.fit(X, y)
+
+# Prediction
+prediction = model.predict([[2]])
+print("Prediction:", prediction)
+
+___________________________________________________________________________________________________________________________
+KNN Algorithm -K Nearest Neighbours -
+
+The K-Nearest Neighbors (KNN) algorithm is one of the simplest and most intuitive methods in Machine Learning. It’s a supervised learning algorithm used for both classification and regression tasks.
+
+How KNN Works (Step-by-Step)-
+
+1. Choose K -
+
+	Select a number K (e.g., 3, 5, 7).
+	This determines how many neighbors you consider.
+2. Measure Distance
+	Calculate the distance between the new point and all existing points.
+	Common distance metrics:
+		Euclidean distance (most common)
+		Manhattan distance
+3. Find Nearest Neighbors
+	Pick the K closest points based on distance.
+4. Make Prediction
+	Classification: Choose the most common class among neighbors (majority vote).
+	Regression: Take the average of neighbors’ values.
+
+
+
+import pandas as pd
+from sklearn.neighbors import KNeighborsClassifier
+
+movies = pd.DataFrame({
+    'Action':[9,8,2,3,7,1],
+    'Comedy':[2,3,8,9,4,10],
+    'Genre':['Action','Action','Comedy','Comedy','Action','Comedy']
+})
+
+X = movies[['Action','Comedy']]
+y = movies['Genre']
+
+# Create model
+model = KNeighborsClassifier(n_neighbors=3)
+
+# Train model
+model.fit(X, y)
+
+# Predict genre
+prediction = model.predict([[8,2]])
+
+print("Predicted Genre:", prediction[0])
+
+________________________________________________________________________________________________________________-
+
+What is K-Means?
+
+K-Means is an unsupervised machine learning algorithm that groups data into K clusters based on similarity.
+
+	a. Each cluster has a centroid (center point)
+
+	b. Data points are assigned to the nearest centroid
+
+How Prediction Works in K-Means
+
+Even though K-Means is unsupervised, we can still predict the cluster of new data points.
+
+Prediction = Assign new data to the nearest centroid
+
+Algorithm Steps -
+
+	a.Choose number of clusters (K)
+	b.Initialize centroids randomly
+	c.Assign points to nearest centroid
+	d.Recalculate centroids
+	e.Repeat until centroids stop changing
+
+
+How Prediction Works Internally
+
+Distance formula used (Euclidean distance): square root os d= (x1-c1)2+(x2-c2)2
+
+
+What does it do?
+
+It divides data into K groups such that:
+
+Points in the same cluster are similar
+Points in different clusters are different
+
+
+Mathematical Idea
+
+The centroid of a cluster is simply the mean of all points in that cluster.
+
+Real-Life Applications -
+	Customer segmentation
+	Image compression
+	Market analysis
+	Document clustering
+
+_________________________________________________________________--
+
+import numpy as np
+from sklearn.cluster import KMeans
+
+# Dataset
+X = np.array([[2, 40],
+              [3, 45],
+              [8, 85],
+              [9, 90]])
+
+# Create model
+model = KMeans(n_clusters=2, random_state=42)
+
+# Train model
+model.fit(X)
+
+# Cluster labels for existing data
+print("Cluster Labels:", model.labels_)
+
+# Centroids
+print("Centroids:\n", model.cluster_centers_)
+
+# Prediction (NEW DATA)
+new_student = [[4, 50]]
+
+prediction = model.predict(new_student)
+
+print("Predicted Cluster:", prediction)
+
+
+model.labels_ → Cluster assigned to each data point
+cluster_centers_ → Final centroids
+predict() → Finds nearest centroid for new data
+
+Visualization -
+
+import matplotlib.pyplot as plt
+
+plt.scatter(X[:,0], X[:,1], c=model.labels_, cmap='viridis')
+plt.scatter(model.cluster_centers_[:,0],
+            model.cluster_centers_[:,1],
+            color='red', marker='X', s=200)
+
+plt.xlabel("Study Hours")
+plt.ylabel("Marks")
+plt.title("K-Means Clustering")
+plt.show()
+________________________________________________________
+K-Fold Cross Validation - is a technique in machine learning used to evaluate how well a model performs on unseen data. It helps reduce overfitting and gives a more reliable estimate of model accuracy.
+
+Types of K-Fold -
+
+	a. Standard K-Fold – random split
+	b.Stratified K-Fold – preserves class distribution (important for classification)
+	c.Leave-One-Out (LOOCV) – K = number of data points
+
+What is K-Fold Cross Validation?
+
+Instead of splitting data just once into training and testing, we:
+
+	a.Divide the dataset into K equal parts (folds)
+	b.Train the model K times, each time:
+	c.Use K−1 folds for training
+	d.Use 1 fold for testing
+	e.Calculate accuracy for each fold
+	f.Take the average accuracy as the final result
+
+When to Use? 
+	Small to medium datasets
+	When you want reliable evaluation
+	Before final model deployment
+
+Train-Test Split
+
+Data is divided once
+Example: 80% training, 20% testing
+
+K-Fold Cross Validation
+
+Data is divided into K parts
+Model is trained K times, each time with a different test set
+
+Key Differences Table -
+
+Feature				Train-Test Split					K-Fold Cross Validation
+Data Split			Once							K times
+Model Training			1 time							K times
+Accuracy			Less reliable						More reliable
+Speed				Fast							Slower
+Data Usage			Some data unused in training				All data used
+Overfitting Risk		Higher							Lower
+
+
+Example -
+
+from sklearn.model_selection import KFold, cross_val_score
+from sklearn.linear_model import LogisticRegression
+from sklearn.datasets import load_iris
+
+# Load dataset
+data = load_iris()
+X = data.data
+y = data.target
+
+# Model
+model = LogisticRegression(max_iter=200)
+
+# K-Fold (k=5)
+
+kf = KFold(n_splits=5, shuffle=True, random_state=42)
+
+# Cross-validation
+
+scores = cross_val_score(model, X, y, cv=kf)  # cv = kf
+						cv = cross-validation strategy
+						kf = object of KFold
+
+print("Accuracy for each fold:", scores)
+print("Average Accuracy:", scores.mean())
+
+Suitable For	Large datasets	Small/medium datasets
+ 
+
+
+Advantages -
+
+	a. Uses all data for training and testing
+	b. Gives more stable and reliable results
+	c. Reduces bias from random data split
+
+____________________________________________________________________________________________________
+Ensemble Learning 
+
+Stacking
+
+from sklearn.ensemble import StackingClassifier
+from sklearn.linear_model import LogisticRegression
+
+estimators = [
+    ('dt', DecisionTreeClassifier()),
+    ('knn', KNeighborsClassifier())
+]
+
+model = StackingClassifier(
+    estimators=estimators,
+    final_estimator=LogisticRegression()
+)
+
+'''
+estimators
+List of base models (Decision Tree + KNN)
+final_estimator=LogisticRegression()
+This is the meta model (level-1 model)
+It learns how to combine predictions of base models
+
+        X_train
+           │
+   -------------------
+   │                 │
+Decision Tree     KNN
+   │                 │
+   ---- Predictions ---
+           │
+   Logistic Regression
+           │
+      Final Output
+
+'''
+
+
+
+model.fit(X_train, y_train)
+print("Accuracy:", model.score(X_test, y_test))
+
+
+Boosting 
+
+from sklearn.ensemble import AdaBoostClassifier
+from sklearn.tree import DecisionTreeClassifier
+
+model = AdaBoostClassifier(
+    base_estimator=DecisionTreeClassifier(max_depth=1),
+    n_estimators=50
+)
+
+'''
+
+base_estimator=DecisionTreeClassifier(max_depth=1)-
+You are using a decision stump (a tree with only 1 split).
+This is a weak learner (simple model with low accuracy).
+n_estimators=50
+AdaBoost will create 50 weak learners.
+These learners are trained sequentially.
+
+How AdaBoost works internally 
+
+
+Initially, all training data points have equal weight.
+Train first weak model.
+Check which points are misclassified.
+Increase weights of misclassified points.
+Train next model focusing more on difficult points.
+Repeat this process for 50 models.
+
+ Final prediction = weighted combination of all models
+
+'''
+
+model.fit(X_train, y_train)
+print("Accuracy:", model.score(X_test, y_test))
