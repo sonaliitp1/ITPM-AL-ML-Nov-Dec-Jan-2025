@@ -1,0 +1,120 @@
+
+
+AI & ML Roadmap -
+
+1. Mathematics Foundation (Very Important)
+
+
+. Linear Algebra
+. Vectors, Matrices
+. Eigenvalues (basic idea)
+. Statistics & Probability
+. Mean, Median, Variance
+. Probability distributions
+. Bayes theorem
+. Calculus (basic)
+
+2. Programming Skills -
+
+Language: Python (Must)
+
+Learn:
+
+. Variables, loops, functions
+. OOP concepts
+. Libraries:
+. NumPy → numerical operations
+. Pandas → data handling
+. Matplotlib / Seaborn → visualization
+
+3. Data Analysis & EDA
+
+Learn:
+
+	Data cleaning
+	Handling missing values
+	Outlier detection (IQR)
+	Visualization
+
+Use:
+
+Histograms, Boxplots, Heatmaps
+
+4. Machine Learning Basics -
+
+Types of ML
+
+. Supervised Learning
+. Unsupervised Learning
+. Reinforcement Learning
+
+Supervised Learning -
+
+. Linear Regression
+. Logistic Regression
+. Decision Trees
+. Random Forest
+
+Unsupervised Learning -
+
+. K-Means Clustering
+. Hierarchical Clustering
+
+Library:
+
+. Scikit-learn
+
+5. Model Evaluation
+
+Learn:
+
+. Accuracy
+. Precision, Recall
+. F1 Score
+. Confusion Matrix
+
+6. Deep Learning (Advanced AI) -
+
+Learn:
+
+. Neural Networks
+. CNN (for images)
+. RNN (for sequences)
+
+Libraries:
+. TensorFlow
+. PyTorch
+
+7. Projects (MOST IMPORTANT)
+
+Start with:
+
+Beginner:
+
+. Student Performance Analyzer
+. Loan Prediction System
+
+Intermediate:
+
+. House Price Prediction
+. Customer Segmentation
+
+Advanced:
+
+. Chatbot
+. Image Classification
+. Recommendation System
+
+8. Real-World Tools -
+
+. Git & GitHub
+. Jupyter Notebook
+. APIs
+. Basic SQL
+
+9. Specialization (Choose One Path)
+
+. Data Scientist
+. ML Engineer
+. AI Engineer
+. NLP Engineer
