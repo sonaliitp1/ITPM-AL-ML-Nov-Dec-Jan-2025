@@ -10,7 +10,9 @@ from sklearn.metrics import mean_squared_error, r2_score
 url = "https://raw.githubusercontent.com/selva86/datasets/master/BostonHousing.csv"
 data = pd.read_csv(url)
 
-# Features and Target
+print(data)
+
+#Features and Target
 X = data.drop("medv", axis=1)
 y = data["medv"]
 
@@ -23,10 +25,19 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # Ridge Regression Model
-model = Ridge(alpha=1.0)
+model = Ridge(alpha=1.0) # hyperparameter tuning
 
 # Train
 model.fit(X_train, y_train)
+
+y_train_pred = model.predict(X_train)
+
+comparison = pd.DataFrame({
+    "Actual Price": y_train.values,
+    "Predicted Price": y_train_pred
+})
+
+print(comparison.head(10))
 
 # Prediction
 y_pred = model.predict(X_test)
@@ -41,13 +52,13 @@ print("Root Mean Squared Error :", rmse)
 print("R2 Score :", r2)
 
 # Comparison
-comparison = pd.DataFrame({
+comparison1 = pd.DataFrame({
     "Actual Price": y_test.values,
     "Predicted Price": y_pred
 })
 
 print("\nActual vs Predicted\n")
-print(comparison.head(10))
+print(comparison1.head(10))
 
 # Plot
 plt.figure(figsize=(8,6))
