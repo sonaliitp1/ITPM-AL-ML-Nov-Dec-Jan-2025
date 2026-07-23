@@ -39,12 +39,17 @@ model.fit(X, y)
 # 5. Predict Example
 
 # Example: Outlook=Sunny, Temperature=Hot
-sample = [[le_outlook.transform(['Sunny'])[0],     # Converts categorical value → numerical value
+sample = [[le_outlook.transform(['Overcast'])[0],     # Converts categorical value → numerical value
            le_temp.transform(['Hot'])[0]]]         # [0] -transform() returns a list/array
 							                       #  We need only the value inside it [2] → 2
 
                                                    # why [[]] - Model expects 2D array
 
 prediction = model.predict(sample)
+
+# if prediction==0:
+#     print("No")
+# else:
+#     print("Yes")
 
 print("Prediction:", le_play.inverse_transform(prediction))  #Convert Back to Original Label Model gives numeric output: 0 we want "No"					
