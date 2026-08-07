@@ -1,0 +1,452 @@
+1. What is PCA?
+
+PCA (Principal Component Analysis) is a dimensionality reduction technique used in Machine Learning to reduce the number of features (columns) in a dataset while preserving the maximum possible information.
+
+In simple words:
+
+PCA converts many original features into a smaller number of new features called Principal Components without losing important patterns in the data.
+
+Suppose you have a dataset:
+
+Student	Math	Physics	Chemistry	Biology	English
+A	90	85	88	80	75
+B	70	65	72	68	60
+C	95	90	92	88	85
+
+Here we have 5 features.
+
+PCA may transform these 5 features into:
+
+Student	PC1	PC2
+A	2.5	0.8
+B	-1.8	-0.5
+C	3.1	1.2
+
+Now instead of working with 5 columns, the ML model works with only 2 columns.
+
+
+2. Why do we need PCA? 
+
+Problem: Curse of Dimensionality
+
+When the number of features increases:
+
+	Model training becomes slower
+	More memory is required
+	Visualization becomes difficult
+	Noise increases
+	Model performance may decrease
+
+A customer dataset:
+
+Customer ID
+Age
+Income
+Salary
+Purchase History
+Credit Score
+Loan Amount
+Transaction Frequency
+Website Visits
+Social Media Activity
+...
+1000 features
+
+Training directly with 1000 features is expensive.
+
+PCA can reduce:
+
+1000 Features
+        |
+        |
+       PCA
+        |
+        |
+50 Principal Components
+
+Applications of PCA
+
+PCA is used in:
+
+1. Image Compression
+
+An image may contain:
+
+	1000 x 1000 pixels
+
+	= 1,000,000 features
+
+PCA reduces pixels while maintaining image quality
+
+
+Data Visualization
+
+Humans can visualize only:
+
+2D
+3D
+
+PCA converts:
+
+100 dimensions
+
+        ↓
+
+2 dimensions
+
+Then we can plot data.
+
+
+3. Machine Learning Model Improvement
+
+PCA helps:
+
+	Remove redundant features
+	Reduce training time
+	Reduce overfitting
+
+Used before:
+
+	Logistic Regression
+	SVM
+	KNN
+	Neural Networks
+	Clustering algorithms
+
+_____________________________________________________________________
+1. Principal Component
+
+A principal component is a new feature created from the original features.
+
+2. Variance
+
+	Variance tells:
+
+	How much information a feature contains.
+
+Example:
+
+	Feature A:
+	
+	10,20,30,40,50
+
+	High variance
+
+	Feature B:
+
+	20,21,20,22,21
+
+	Low variance
+
+	Feature A contains more information.
+
+	PCA selects directions with maximum variance.
+
+3. Eigenvectors
+
+	Eigenvectors represent:
+
+	Direction of maximum variance.
+
+	They decide the direction of principal components.
+
+
+4. Eigenvalues
+
+	Eigenvalues represent:
+
+	Amount of information captured by each principal component.
+
+Example:
+
+PC1 = Eigenvalue 80%
+
+PC2 = Eigenvalue 15%
+
+PC3 = Eigenvalue 5%
+________________________________________________________________________
+6. PCA Algorithm Steps
+Step 1: Collect Data
+
+Example:
+
+Age Salary
+
+25   30000
+30   50000
+35   70000
+40   90000
+
+Step 2: Standardization
+
+PCA is affected by scale.
+
+Example:
+
+Age:
+
+25,30,35
+
+Salary:
+
+30000,50000,70000
+
+Salary dominates because values are larger.
+
+Step 3: Calculate Covariance Matrix
+
+Covariance tells relationship between features.
+
+Example:
+
+Age ↑
+
+Salary ↑
+
+Positive covariance
+
+Step 4: Calculate Eigenvectors and Eigenvalues
+
+PCA calculates:
+
+Eigenvector → Direction
+
+Eigenvalue → Importance
+
+Step 5: Select Principal Components
+
+Example:
+
+Eigenvalues:
+
+Component	Variance
+PC1		70%
+PC2		20%
+PC3		10%
+
+If we select PC1 + PC2:
+
+90% information retained
+
+Step 6: Transform Data
+
+Original:
+
+Feature1
+Feature2
+Feature3
+Feature4
+
+After PCA:
+
+PC1
+PC2
+
+______________________________________________________________
+Raw Dataset
+      |
+      |
+Data Cleaning
+      |
+      |
+Feature Scaling
+      |
+      |
+       PCA
+      |
+      |
+Reduced Features
+      |
+      |
+Machine Learning Model
+      |
+      |
+Prediction
+
+________________________________________________________________
+Customer Dataset
+
+50 Features
+
+       |
+       |
+      PCA
+
+       |
+       |
+
+5 Principal Components
+
+       |
+       |
+
+K-Means / Classification Model
+_______________________________________________________________
+# Import required libraries
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+
+# --------------------------------------------------
+# Step 1: Create Dataset
+# --------------------------------------------------
+
+data = {
+    "Math": [90, 80, 70, 60, 50],
+    "Physics": [85, 75, 65, 55, 45],
+    "Chemistry": [88, 78, 68, 58, 48],
+    "Biology": [80, 70, 60, 50, 40],
+    "English": [75, 65, 55, 45, 35]
+}
+
+
+df = pd.DataFrame(data)
+
+print("Original Dataset:")
+print(df)
+
+
+# --------------------------------------------------
+# Step 2: Check Dataset Shape
+# --------------------------------------------------
+
+print("\nOriginal Shape:")
+print(df.shape)
+
+
+# Output:
+# (5,5)
+# 5 records and 5 features
+
+
+# --------------------------------------------------
+# Step 3: Standardize Data
+# --------------------------------------------------
+
+scaler = StandardScaler()
+
+scaled_data = scaler.fit_transform(df)
+
+
+print("\nStandardized Data:")
+print(scaled_data)
+
+
+
+# --------------------------------------------------
+# Step 4: Apply PCA
+# Reduce 5 Features into 2 Features
+# --------------------------------------------------
+
+pca = PCA(n_components=2)
+
+
+principal_components = pca.fit_transform(
+    scaled_data
+)
+
+
+# --------------------------------------------------
+# Step 5: Create PCA DataFrame
+# --------------------------------------------------
+
+pca_df = pd.DataFrame(
+    principal_components,
+    columns=[
+        "Principal_Component_1",
+        "Principal_Component_2"
+    ]
+)
+
+
+print("\nAfter PCA Transformation:")
+print(pca_df)
+
+
+# --------------------------------------------------
+# Step 6: Check New Shape
+# --------------------------------------------------
+
+print("\nNew Shape After PCA:")
+print(pca_df.shape)
+
+
+
+# --------------------------------------------------
+# Step 7: Explained Variance Ratio
+# --------------------------------------------------
+
+variance = pca.explained_variance_ratio_
+
+
+print("\nExplained Variance Ratio:")
+print(variance)
+
+
+print("\nTotal Information Retained:")
+print(sum(variance) * 100, "%")
+
+
+
+# --------------------------------------------------
+# Step 8: PCA Visualization
+# --------------------------------------------------
+
+plt.figure(figsize=(8,5))
+
+
+plt.scatter(
+    pca_df["Principal_Component_1"],
+    pca_df["Principal_Component_2"]
+)
+
+
+for i in range(len(pca_df)):
+
+    plt.text(
+        pca_df.iloc[i,0],
+        pca_df.iloc[i,1],
+        f"Student {i+1}"
+    )
+
+
+plt.xlabel("Principal Component 1")
+
+plt.ylabel("Principal Component 2")
+
+plt.title("PCA Visualization")
+
+plt.grid()
+
+plt.show()
+
+
+
+# --------------------------------------------------
+# Step 9: Convert PCA Output Back With Labels
+# --------------------------------------------------
+
+final_data = pd.DataFrame({
+
+    "Student": [
+        "Student A",
+        "Student B",
+        "Student C",
+        "Student D",
+        "Student E"
+    ],
+
+    "PC1": pca_df["Principal_Component_1"],
+
+    "PC2": pca_df["Principal_Component_2"]
+
+})
+
+
+print("\nFinal PCA Dataset:")
+print(final_data)
