@@ -1,0 +1,1431 @@
+# ============================================================
+# EMPLOYEE ATTRITION PREDICTION - COMPLETE ML MINI PROJECT
+# ============================================================
+
+# ============================================================
+# 1. IMPORT LIBRARIES
+# ============================================================
+
+import warnings
+warnings.filterwarnings("ignore")
+
+import pandas as pd
+import numpy as np
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split, GridSearchCV
+
+from sklearn.preprocessing import (
+    StandardScaler,
+    OneHotEncoder
+)
+
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import (
+    RandomForestClassifier,
+    GradientBoostingClassifier
+)
+
+from sklearn.metrics import (
+    accuracy_score,
+    precision_score,
+    recall_score,
+    f1_score,
+    confusion_matrix,
+    classification_report,
+    roc_auc_score,
+    roc_curve
+)
+
+
+# ============================================================
+# 2. LOAD DATASET
+# ============================================================
+
+# Change this path according to your dataset
+df = pd.read_csv("employee_attrition.csv")
+
+print("=" * 70)
+print("DATASET LOADED SUCCESSFULLY")
+print("=" * 70)
+
+print("\nFirst 5 rows:")
+print(df.head())
+
+print("\nDataset Shape:")
+print(df.shape)
+
+
+# ============================================================
+# 3. BASIC DATA UNDERSTANDING
+# ============================================================
+
+print("\n" + "=" * 70)
+print("DATASET INFORMATION")
+print("=" * 70)
+
+print("\nColumns:")
+print(df.columns.tolist())
+
+print("\nData Types:")
+print(df.dtypes)
+
+print("\nDataset Information:")
+print(df.info())
+
+print("\nStatistical Summary:")
+print(df.describe())
+
+print("\nCategorical Summary:")
+print(df.describe(include="object"))
+
+
+# ============================================================
+# 4. CHECK MISSING VALUES
+# ============================================================
+
+print("\n" + "=" * 70)
+print("MISSING VALUE ANALYSIS")
+print("=" * 70)
+
+missing_values = df.isnull().sum()
+
+print("\nMissing Values:")
+print(missing_values)
+
+missing_percentage = (
+    df.isnull().sum() / len(df)
+) * 100
+
+print("\nMissing Value Percentage:")
+print(
+    missing_percentage
+    .sort_values(ascending=False)
+)
+
+
+# ============================================================
+# 5. CHECK DUPLICATES
+# ============================================================
+
+print("\n" + "=" * 70)
+print("DUPLICATE ANALYSIS")
+print("=" * 70)
+
+duplicate_count = df.duplicated().sum()
+
+print("Number of duplicate rows:", duplicate_count)
+
+if duplicate_count > 0:
+    df = df.drop_duplicates()
+    print("Duplicates removed.")
+
+print("New shape:", df.shape)
+
+
+# ============================================================
+# 6. CHECK UNIQUE VALUES
+# ============================================================
+
+print("\n" + "=" * 70)
+print("UNIQUE VALUES")
+print("=" * 70)
+
+for column in df.columns:
+    print(
+        f"{column}: "
+        f"{df[column].nunique()} unique values"
+    )
+
+
+# ============================================================
+# 7. TARGET VARIABLE ANALYSIS
+# ============================================================
+
+print("\n" + "=" * 70)
+print("TARGET VARIABLE ANALYSIS")
+print("=" * 70)
+
+print("\nAttrition Counts:")
+print(df["Attrition"].value_counts())
+
+print("\nAttrition Percentage:")
+print(
+    df["Attrition"]
+    .value_counts(normalize=True) * 100
+)
+
+
+# ============================================================
+# 8. TARGET VARIABLE VISUALIZATION
+# ============================================================
+
+plt.figure(figsize=(7, 5))
+
+sns.countplot(
+    data=df,
+    x="Attrition"
+)
+
+plt.title("Employee Attrition Distribution")
+plt.xlabel("Attrition")
+plt.ylabel("Number of Employees")
+
+plt.show()
+
+
+# ============================================================
+# 9. NUMERICAL EDA
+# ============================================================
+
+# ------------------------------------------------------------
+# AGE VS ATTRITION
+# ------------------------------------------------------------
+
+plt.figure(figsize=(8, 5))
+
+sns.histplot(
+    data=df,
+    x="Age",
+    hue="Attrition",
+    kde=True
+)
+
+plt.title("Age Distribution by Attrition")
+plt.show()
+
+
+# ------------------------------------------------------------
+# MONTHLY INCOME VS ATTRITION
+# ------------------------------------------------------------
+
+plt.figure(figsize=(8, 5))
+
+sns.boxplot(
+    data=df,
+    x="Attrition",
+    y="MonthlyIncome"
+)
+
+plt.title("Monthly Income vs Attrition")
+plt.show()
+
+
+# ------------------------------------------------------------
+# YEARS AT COMPANY VS ATTRITION
+# ------------------------------------------------------------
+
+plt.figure(figsize=(8, 5))
+
+sns.boxplot(
+    data=df,
+    x="Attrition",
+    y="YearsAtCompany"
+)
+
+plt.title("Years at Company vs Attrition")
+plt.show()
+
+
+# ------------------------------------------------------------
+# DISTANCE FROM HOME VS ATTRITION
+# ------------------------------------------------------------
+
+plt.figure(figsize=(8, 5))
+
+sns.boxplot(
+    data=df,
+    x="Attrition",
+    y="DistanceFromHome"
+)
+
+plt.title("Distance From Home vs Attrition")
+plt.show()
+
+
+# ============================================================
+# 10. CATEGORICAL EDA
+# ============================================================
+
+# ------------------------------------------------------------
+# OVERTIME VS ATTRITION
+# ------------------------------------------------------------
+
+plt.figure(figsize=(7, 5))
+
+sns.countplot(
+    data=df,
+    x="OverTime",
+    hue="Attrition"
+)
+
+plt.title("Overtime vs Attrition")
+plt.show()
+
+print("\nOvertime vs Attrition Percentage:")
+print(
+    pd.crosstab(
+        df["OverTime"],
+        df["Attrition"],
+        normalize="index"
+    ) * 100
+)
+
+
+# ------------------------------------------------------------
+# JOB SATISFACTION VS ATTRITION
+# ------------------------------------------------------------
+
+plt.figure(figsize=(8, 5))
+
+sns.countplot(
+    data=df,
+    x="JobSatisfaction",
+    hue="Attrition"
+)
+
+plt.title("Job Satisfaction vs Attrition")
+plt.show()
+
+print("\nJob Satisfaction vs Attrition:")
+print(
+    pd.crosstab(
+        df["JobSatisfaction"],
+        df["Attrition"],
+        normalize="index"
+    ) * 100
+)
+
+
+# ------------------------------------------------------------
+# DEPARTMENT VS ATTRITION
+# ------------------------------------------------------------
+
+plt.figure(figsize=(8, 5))
+
+sns.countplot(
+    data=df,
+    x="Department",
+    hue="Attrition"
+)
+
+plt.title("Department vs Attrition")
+plt.xticks(rotation=20)
+
+plt.show()
+
+print("\nDepartment vs Attrition Percentage:")
+print(
+    pd.crosstab(
+        df["Department"],
+        df["Attrition"],
+        normalize="index"
+    ) * 100
+)
+
+
+# ------------------------------------------------------------
+# JOB ROLE VS ATTRITION
+# ------------------------------------------------------------
+
+plt.figure(figsize=(12, 6))
+
+sns.countplot(
+    data=df,
+    x="JobRole",
+    hue="Attrition"
+)
+
+plt.title("Job Role vs Attrition")
+plt.xticks(rotation=45)
+
+plt.show()
+
+print("\nJob Role vs Attrition Percentage:")
+print(
+    pd.crosstab(
+        df["JobRole"],
+        df["Attrition"],
+        normalize="index"
+    ) * 100
+)
+
+
+# ============================================================
+# 11. CORRELATION ANALYSIS
+# ============================================================
+
+numeric_df = df.select_dtypes(
+    include=np.number
+)
+
+correlation_matrix = numeric_df.corr()
+
+plt.figure(figsize=(16, 12))
+
+sns.heatmap(
+    correlation_matrix,
+    annot=False,
+    cmap="coolwarm",
+    center=0
+)
+
+plt.title("Correlation Matrix")
+
+plt.show()
+
+
+# ============================================================
+# 12. FEATURE ENGINEERING
+# ============================================================
+
+print("\n" + "=" * 70)
+print("FEATURE ENGINEERING")
+print("=" * 70)
+
+
+# ------------------------------------------------------------
+# FEATURE 1: INCOME PER YEAR WORKED
+# ------------------------------------------------------------
+
+df["IncomePerYearWorked"] = (
+    df["MonthlyIncome"] /
+    (df["TotalWorkingYears"] + 1)
+)
+
+
+# ------------------------------------------------------------
+# FEATURE 2: COMPANY EXPERIENCE RATIO
+# ------------------------------------------------------------
+
+df["CompanyExperienceRatio"] = (
+    df["YearsAtCompany"] /
+    (df["TotalWorkingYears"] + 1)
+)
+
+
+# ------------------------------------------------------------
+# FEATURE 3: PROMOTION GAP
+# ------------------------------------------------------------
+
+df["PromotionGap"] = (
+    df["YearsAtCompany"] -
+    df["YearsSinceLastPromotion"]
+)
+
+
+# ------------------------------------------------------------
+# FEATURE 4: ROLE STABILITY
+# ------------------------------------------------------------
+
+df["RoleStability"] = (
+    df["YearsInCurrentRole"] /
+    (df["YearsAtCompany"] + 1)
+)
+
+
+# ------------------------------------------------------------
+# FEATURE 5: MANAGER STABILITY
+# ------------------------------------------------------------
+
+df["ManagerStability"] = (
+    df["YearsWithCurrManager"] /
+    (df["YearsAtCompany"] + 1)
+)
+
+
+# ------------------------------------------------------------
+# FEATURE 6: OVERALL SATISFACTION
+# ------------------------------------------------------------
+
+df["OverallSatisfaction"] = (
+    df["JobSatisfaction"]
+    + df["EnvironmentSatisfaction"]
+    + df["RelationshipSatisfaction"]
+    + df["WorkLifeBalance"]
+)
+
+
+# ------------------------------------------------------------
+# FEATURE 7: EARLY CAREER
+# ------------------------------------------------------------
+
+df["EarlyCareer"] = (
+    df["TotalWorkingYears"] <= 3
+).astype(int)
+
+
+# ------------------------------------------------------------
+# FEATURE 8: LONG DISTANCE
+# ------------------------------------------------------------
+
+df["LongDistance"] = (
+    df["DistanceFromHome"] > 20
+).astype(int)
+
+
+# ------------------------------------------------------------
+# FEATURE 9: FREQUENT JOB CHANGER
+# ------------------------------------------------------------
+
+df["FrequentJobChanger"] = (
+    df["NumCompaniesWorked"] >= 4
+).astype(int)
+
+
+# ------------------------------------------------------------
+# FEATURE 10: OVERTIME + LOW SATISFACTION
+# ------------------------------------------------------------
+
+df["OvertimeLowSatisfaction"] = (
+    (df["OverTime"] == "Yes")
+    &
+    (df["JobSatisfaction"] <= 2)
+).astype(int)
+
+
+print("\nNew Features Created:")
+
+new_features = [
+    "IncomePerYearWorked",
+    "CompanyExperienceRatio",
+    "PromotionGap",
+    "RoleStability",
+    "ManagerStability",
+    "OverallSatisfaction",
+    "EarlyCareer",
+    "LongDistance",
+    "FrequentJobChanger",
+    "OvertimeLowSatisfaction"
+]
+
+print(new_features)
+
+
+# ============================================================
+# 13. FEATURE ENGINEERING ANALYSIS
+# ============================================================
+
+print("\nFeature Engineering Summary:")
+
+print(
+    df[
+        [
+            "IncomePerYearWorked",
+            "CompanyExperienceRatio",
+            "PromotionGap",
+            "RoleStability",
+            "ManagerStability",
+            "OverallSatisfaction"
+        ]
+    ].describe()
+)
+
+
+# ============================================================
+# 14. REMOVE UNNECESSARY COLUMNS
+# ============================================================
+
+columns_to_drop = [
+    "EmployeeNumber",
+    "EmployeeCount",
+    "StandardHours",
+    "Over18"
+]
+
+df = df.drop(
+    columns=columns_to_drop,
+    errors="ignore"
+)
+
+print("\nColumns removed:")
+print(columns_to_drop)
+
+
+# ============================================================
+# 15. CONVERT TARGET VARIABLE
+# ============================================================
+
+df["Attrition"] = df["Attrition"].map({
+    "Yes": 1,
+    "No": 0
+})
+
+print("\nTarget variable after encoding:")
+print(df["Attrition"].value_counts())
+
+
+# ============================================================
+# 16. CHECK FINAL DATASET
+# ============================================================
+
+print("\n" + "=" * 70)
+print("FINAL DATASET")
+print("=" * 70)
+
+print("Shape:", df.shape)
+
+print("\nFirst 5 rows:")
+print(df.head())
+
+
+# ============================================================
+# 17. DEFINE X AND y
+# ============================================================
+
+X = df.drop(
+    "Attrition",
+    axis=1
+)
+
+y = df["Attrition"]
+
+
+# ============================================================
+# 18. IDENTIFY NUMERICAL AND CATEGORICAL FEATURES
+# ============================================================
+
+numeric_features = X.select_dtypes(
+    include=["int64", "float64"]
+).columns.tolist()
+
+categorical_features = X.select_dtypes(
+    include=["object"]
+).columns.tolist()
+
+print("\nNumerical Features:")
+print(numeric_features)
+
+print("\nCategorical Features:")
+print(categorical_features)
+
+
+# ============================================================
+# 19. TRAIN TEST SPLIT
+# ============================================================
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.20,
+    random_state=42,
+    stratify=y
+)
+
+print("\nTraining data shape:", X_train.shape)
+print("Testing data shape :", X_test.shape)
+
+
+# ============================================================
+# 20. PREPROCESSING
+# ============================================================
+
+preprocessor = ColumnTransformer(
+    transformers=[
+        (
+            "num",
+            StandardScaler(),
+            numeric_features
+        ),
+        (
+            "cat",
+            OneHotEncoder(
+                handle_unknown="ignore"
+            ),
+            categorical_features
+        )
+    ]
+)
+
+
+# ============================================================
+# 21. CREATE MODELS
+# ============================================================
+
+# ------------------------------------------------------------
+# LOGISTIC REGRESSION
+# ------------------------------------------------------------
+
+logistic_model = Pipeline(
+    steps=[
+        (
+            "preprocessor",
+            preprocessor
+        ),
+        (
+            "model",
+            LogisticRegression(
+                max_iter=1000,
+                class_weight="balanced"
+            )
+        )
+    ]
+)
+
+
+# ------------------------------------------------------------
+# DECISION TREE
+# ------------------------------------------------------------
+
+decision_tree = Pipeline(
+    steps=[
+        (
+            "preprocessor",
+            preprocessor
+        ),
+        (
+            "model",
+            DecisionTreeClassifier(
+                max_depth=5,
+                random_state=42,
+                class_weight="balanced"
+            )
+        )
+    ]
+)
+
+
+# ------------------------------------------------------------
+# RANDOM FOREST
+# ------------------------------------------------------------
+
+random_forest = Pipeline(
+    steps=[
+        (
+            "preprocessor",
+            preprocessor
+        ),
+        (
+            "model",
+            RandomForestClassifier(
+                n_estimators=300,
+                random_state=42,
+                class_weight="balanced"
+            )
+        )
+    ]
+)
+
+
+# ------------------------------------------------------------
+# GRADIENT BOOSTING
+# ------------------------------------------------------------
+
+gradient_boosting = Pipeline(
+    steps=[
+        (
+            "preprocessor",
+            preprocessor
+        ),
+        (
+            "model",
+            GradientBoostingClassifier(
+                random_state=42
+            )
+        )
+    ]
+)
+
+
+# ============================================================
+# 22. TRAIN MODELS
+# ============================================================
+
+print("\n" + "=" * 70)
+print("MODEL TRAINING")
+print("=" * 70)
+
+
+print("\nTraining Logistic Regression...")
+logistic_model.fit(
+    X_train,
+    y_train
+)
+
+
+print("Training Decision Tree...")
+decision_tree.fit(
+    X_train,
+    y_train
+)
+
+
+print("Training Random Forest...")
+random_forest.fit(
+    X_train,
+    y_train
+)
+
+
+print("Training Gradient Boosting...")
+gradient_boosting.fit(
+    X_train,
+    y_train
+)
+
+
+print("\nAll models trained successfully.")
+
+
+# ============================================================
+# 23. MODEL EVALUATION FUNCTION
+# ============================================================
+
+def evaluate_model(
+    model,
+    model_name,
+    X_test,
+    y_test
+):
+
+    y_pred = model.predict(X_test)
+
+    y_probability = model.predict_proba(
+        X_test
+    )[:, 1]
+
+    accuracy = accuracy_score(
+        y_test,
+        y_pred
+    )
+
+    precision = precision_score(
+        y_test,
+        y_pred,
+        zero_division=0
+    )
+
+    recall = recall_score(
+        y_test,
+        y_pred,
+        zero_division=0
+    )
+
+    f1 = f1_score(
+        y_test,
+        y_pred,
+        zero_division=0
+    )
+
+    roc_auc = roc_auc_score(
+        y_test,
+        y_probability
+    )
+
+    print("\n" + "=" * 70)
+    print(model_name)
+    print("=" * 70)
+
+    print(
+        f"Accuracy : {accuracy:.4f}"
+    )
+
+    print(
+        f"Precision: {precision:.4f}"
+    )
+
+    print(
+        f"Recall   : {recall:.4f}"
+    )
+
+    print(
+        f"F1 Score : {f1:.4f}"
+    )
+
+    print(
+        f"ROC-AUC  : {roc_auc:.4f}"
+    )
+
+    print("\nClassification Report:")
+
+    print(
+        classification_report(
+            y_test,
+            y_pred,
+            zero_division=0
+        )
+    )
+
+    return {
+        "Model": model_name,
+        "Accuracy": accuracy,
+        "Precision": precision,
+        "Recall": recall,
+        "F1 Score": f1,
+        "ROC-AUC": roc_auc
+    }
+
+
+# ============================================================
+# 24. EVALUATE ALL MODELS
+# ============================================================
+
+results = []
+
+results.append(
+    evaluate_model(
+        logistic_model,
+        "Logistic Regression",
+        X_test,
+        y_test
+    )
+)
+
+results.append(
+    evaluate_model(
+        decision_tree,
+        "Decision Tree",
+        X_test,
+        y_test
+    )
+)
+
+results.append(
+    evaluate_model(
+        random_forest,
+        "Random Forest",
+        X_test,
+        y_test
+    )
+)
+
+results.append(
+    evaluate_model(
+        gradient_boosting,
+        "Gradient Boosting",
+        X_test,
+        y_test
+    )
+)
+
+
+# ============================================================
+# 25. MODEL COMPARISON
+# ============================================================
+
+results_df = pd.DataFrame(results)
+
+print("\n" + "=" * 70)
+print("MODEL COMPARISON")
+print("=" * 70)
+
+print(
+    results_df.sort_values(
+        "F1 Score",
+        ascending=False
+    )
+)
+
+
+# ============================================================
+# 26. MODEL COMPARISON VISUALIZATION
+# ============================================================
+
+results_melted = results_df.melt(
+    id_vars="Model",
+    value_vars=[
+        "Accuracy",
+        "Precision",
+        "Recall",
+        "F1 Score",
+        "ROC-AUC"
+    ],
+    var_name="Metric",
+    value_name="Score"
+)
+
+plt.figure(figsize=(12, 6))
+
+sns.barplot(
+    data=results_melted,
+    x="Model",
+    y="Score",
+    hue="Metric"
+)
+
+plt.title("Model Performance Comparison")
+plt.ylim(0, 1)
+
+plt.xticks(rotation=20)
+
+plt.show()
+
+
+# ============================================================
+# 27. CONFUSION MATRIX - RANDOM FOREST
+# ============================================================
+
+y_pred_rf = random_forest.predict(
+    X_test
+)
+
+cm = confusion_matrix(
+    y_test,
+    y_pred_rf
+)
+
+plt.figure(figsize=(7, 5))
+
+sns.heatmap(
+    cm,
+    annot=True,
+    fmt="d",
+    xticklabels=[
+        "Stay",
+        "Leave"
+    ],
+    yticklabels=[
+        "Stay",
+        "Leave"
+    ]
+)
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+
+plt.title(
+    "Random Forest Confusion Matrix"
+)
+
+plt.show()
+
+
+# ============================================================
+# 28. ROC CURVE
+# ============================================================
+
+models = {
+    "Logistic Regression": logistic_model,
+    "Decision Tree": decision_tree,
+    "Random Forest": random_forest,
+    "Gradient Boosting": gradient_boosting
+}
+
+plt.figure(figsize=(9, 7))
+
+for model_name, model in models.items():
+
+    probability = model.predict_proba(
+        X_test
+    )[:, 1]
+
+    fpr, tpr, _ = roc_curve(
+        y_test,
+        probability
+    )
+
+    auc_score = roc_auc_score(
+        y_test,
+        probability
+    )
+
+    plt.plot(
+        fpr,
+        tpr,
+        label=f"{model_name} (AUC={auc_score:.3f})"
+    )
+
+
+plt.plot(
+    [0, 1],
+    [0, 1],
+    linestyle="--"
+)
+
+plt.xlabel("False Positive Rate")
+plt.ylabel("True Positive Rate")
+
+plt.title("ROC Curve Comparison")
+
+plt.legend()
+
+plt.show()
+
+
+# ============================================================
+# 29. RANDOM FOREST FEATURE IMPORTANCE
+# ============================================================
+
+rf_preprocessor = (
+    random_forest
+    .named_steps["preprocessor"]
+)
+
+rf_model = (
+    random_forest
+    .named_steps["model"]
+)
+
+feature_names = (
+    rf_preprocessor
+    .get_feature_names_out()
+)
+
+feature_importances = (
+    rf_model.feature_importances_
+)
+
+feature_importance_df = pd.DataFrame({
+    "Feature": feature_names,
+    "Importance": feature_importances
+})
+
+feature_importance_df = (
+    feature_importance_df
+    .sort_values(
+        by="Importance",
+        ascending=False
+    )
+)
+
+print("\n" + "=" * 70)
+print("TOP 20 IMPORTANT FEATURES")
+print("=" * 70)
+
+print(
+    feature_importance_df.head(20)
+)
+
+
+# ============================================================
+# 30. FEATURE IMPORTANCE VISUALIZATION
+# ============================================================
+
+top_features = (
+    feature_importance_df
+    .head(20)
+    .sort_values(
+        "Importance",
+        ascending=True
+    )
+)
+
+plt.figure(figsize=(10, 8))
+
+sns.barplot(
+    data=top_features,
+    x="Importance",
+    y="Feature"
+)
+
+plt.title(
+    "Top 20 Features - Random Forest"
+)
+
+plt.show()
+
+
+# ============================================================
+# 31. HYPERPARAMETER TUNING - RANDOM FOREST
+# ============================================================
+
+print("\n" + "=" * 70)
+print("HYPERPARAMETER TUNING")
+print("=" * 70)
+
+param_grid = {
+    "model__n_estimators": [
+        100,
+        200
+    ],
+
+    "model__max_depth": [
+        None,
+        5,
+        10
+    ],
+
+    "model__min_samples_split": [
+        2,
+        5
+    ]
+}
+
+
+grid_search = GridSearchCV(
+    estimator=random_forest,
+    param_grid=param_grid,
+    cv=5,
+    scoring="f1",
+    n_jobs=-1,
+    verbose=1
+)
+
+
+grid_search.fit(
+    X_train,
+    y_train
+)
+
+
+print("\nBest Parameters:")
+
+print(
+    grid_search.best_params_
+)
+
+
+print("\nBest Cross Validation F1 Score:")
+
+print(
+    grid_search.best_score_
+)
+
+
+# ============================================================
+# 32. EVALUATE TUNED MODEL
+# ============================================================
+
+best_model = grid_search.best_estimator_
+
+tuned_result = evaluate_model(
+    best_model,
+    "Tuned Random Forest",
+    X_test,
+    y_test
+)
+
+
+# ============================================================
+# 33. FINAL MODEL SELECTION
+# ============================================================
+
+print("\n" + "=" * 70)
+print("FINAL MODEL")
+print("=" * 70)
+
+print(
+    "Selected Model: Tuned Random Forest"
+)
+
+
+# ============================================================
+# 34. SAMPLE EMPLOYEE PREDICTION
+# ============================================================
+
+# Take one existing test record as an example
+
+sample_employee = X_test.iloc[
+    [0]
+].copy()
+
+print("\n" + "=" * 70)
+print("SAMPLE EMPLOYEE")
+print("=" * 70)
+
+print(sample_employee)
+
+
+# Prediction
+
+prediction = best_model.predict(
+    sample_employee
+)
+
+probability = best_model.predict_proba(
+    sample_employee
+)[:, 1][0]
+
+
+print("\n" + "=" * 70)
+print("PREDICTION RESULT")
+print("=" * 70)
+
+print(
+    "Attrition Probability:",
+    round(probability, 4)
+)
+
+
+if prediction[0] == 1:
+    print(
+        "Prediction: Employee is likely to leave."
+    )
+else:
+    print(
+        "Prediction: Employee is likely to stay."
+    )
+
+
+# ============================================================
+# 35. RISK CATEGORY
+# ============================================================
+
+if probability < 0.30:
+
+    risk = "Low Risk"
+
+elif probability < 0.60:
+
+    risk = "Medium Risk"
+
+else:
+
+    risk = "High Risk"
+
+
+print(
+    "Risk Category:",
+    risk
+)
+
+
+# ============================================================
+# 36. CUSTOM EMPLOYEE PREDICTION
+# ============================================================
+
+# You can replace these values with your own employee data.
+#
+# IMPORTANT:
+# The columns must match the original X columns.
+
+custom_employee = X_test.iloc[
+    [0]
+].copy()
+
+
+# Example modifications
+# Uncomment and modify if these columns exist.
+
+# custom_employee["Age"] = 27
+# custom_employee["MonthlyIncome"] = 3500
+# custom_employee["OverTime"] = "Yes"
+# custom_employee["JobSatisfaction"] = 2
+# custom_employee["YearsAtCompany"] = 1
+# custom_employee["DistanceFromHome"] = 25
+
+
+custom_prediction = best_model.predict(
+    custom_employee
+)
+
+custom_probability = (
+    best_model
+    .predict_proba(custom_employee)[:, 1][0]
+)
+
+
+print("\n" + "=" * 70)
+print("CUSTOM EMPLOYEE PREDICTION")
+print("=" * 70)
+
+print(
+    "Attrition Probability:",
+    round(custom_probability, 4)
+)
+
+
+if custom_prediction[0] == 1:
+
+    print(
+        "Prediction: HIGH probability of attrition."
+    )
+
+else:
+
+    print(
+        "Prediction: LOW probability of attrition."
+    )
+
+
+if custom_probability < 0.30:
+
+    print("Risk Level: LOW")
+
+elif custom_probability < 0.60:
+
+    print("Risk Level: MEDIUM")
+
+else:
+
+    print("Risk Level: HIGH")
+
+
+# ============================================================
+# 37. FINAL SUMMARY
+# ============================================================
+
+print("\n" + "=" * 70)
+print("PROJECT SUMMARY")
+print("=" * 70)
+
+print("""
+Project              : Employee Attrition Prediction
+Problem Type         : Binary Classification
+Target Variable      : Attrition
+
+Techniques Used:
+1. Data Cleaning
+2. Missing Value Analysis
+3. Duplicate Analysis
+4. Exploratory Data Analysis
+5. Univariate Analysis
+6. Bivariate Analysis
+7. Correlation Analysis
+8. Feature Engineering
+9. Feature Encoding
+10. Feature Scaling
+11. Train/Test Split
+12. Logistic Regression
+13. Decision Tree
+14. Random Forest
+15. Gradient Boosting
+16. Model Evaluation
+17. Confusion Matrix
+18. ROC-AUC
+19. Feature Importance
+20. Hyperparameter Tuning
+
+Final Model:
+Tuned Random Forest
+
+Business Goal:
+Identify employees who have a higher probability
+of leaving the organization so HR can take
+preventive retention actions.
+""")
+________________________________________________________________________________________________________________
+roc_curve() calculates different combinations of:
+
+True Positive Rate (TPR)
+False Positive Rate (FPR)
+
+for different probability thresholds.
+
+True Positive Rate - Of all employees who actually left, how many did our model correctly identify?
+
+100 employees actually left
+Model identified 80
+
+TPR = 80 / 100
+    = 0.80
+
+
+False Positive Rate - Of all employees who actually stayed, how many did the model incorrectly classify as leaving?
+
+900 employees actually stayed
+
+Model incorrectly predicted 90 of them
+as leaving.
+
+FPR = 90 / 900
+    = 0.10
+
+
+Suppose a company has 100 employees:
+
+85 employees stay
+15 employees leave
+
+Then:
+
+Attrition Rate = 15 / 100 × 100
+              = 15%
+
+roc_curve() tells you how the model's TPR and FPR change at different thresholds, while roc_auc_score() gives one number that summarizes the model's ability to distinguish the two classes.
