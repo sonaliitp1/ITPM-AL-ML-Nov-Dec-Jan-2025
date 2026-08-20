@@ -14,7 +14,7 @@ X = df.drop('Purchased', axis=1)
 y = df['Purchased']
 
 # Apply Chi-Square Test
-selector = SelectKBest(score_func=chi2, k=2)
+selector = SelectKBest(score_func=chi2, k=1)
 X_new = selector.fit_transform(X, y)
 
 # Create DataFrame of scores

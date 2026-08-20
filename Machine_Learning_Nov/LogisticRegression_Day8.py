@@ -48,7 +48,7 @@ salary = int(input("Enter Salary"))
 prediction = model.predict([[age,salary]])
 
 if prediction[0]==0:
-    print("Customer will  ot purchase the product")
+    print("Customer will  not purchase the product")
 else:
     print("Customer will purchase the product")
 
