@@ -9,6 +9,14 @@ iris = load_iris()
 X = iris.data
 y = iris.target
 
+'''
+le = LabelEncoder()
+
+df["species"] = le.fit_transform(df["species"])
+
+print(df.head())
+'''
+
 X_train,X_test,y_train,y_test = train_test_split(
     X,
     y,

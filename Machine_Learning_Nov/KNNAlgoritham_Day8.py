@@ -70,8 +70,21 @@ knn.fit(X_train, y_train)
 # 6. Make Predictions
 # --------------------------------------------------
 
+# Training prediction
+y_train_pred = knn.predict(X_train)
+
+# Testing prediction
 y_pred = knn.predict(X_test)
 
+# Training accuracy
+train_accuracy = accuracy_score(y_train, y_train_pred)
+
+# Testing accuracy
+test_accuracy = accuracy_score(y_test, y_pred)
+
+print("\n--- Training and Testing Accuracy ---")
+print("Training Accuracy:", train_accuracy)
+print("Testing Accuracy :", test_accuracy)
 # --------------------------------------------------
 # 7. Classification Evaluation Metrics
 # --------------------------------------------------
@@ -126,3 +139,16 @@ print(classification_report(
     y_pred,
     target_names=iris.target_names
 ))
+
+''''
+Accuracy means:
+
+Out of all predictions, how many were correct?
+
+Formula:
+
+Accuracy = Correct Predictions / Total Predictions
+
+Accuracy = 28 / 30
+         = 0.9333
+'''
