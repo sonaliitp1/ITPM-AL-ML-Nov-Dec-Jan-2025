@@ -26,7 +26,7 @@ X_scaled = scaler.fit_transform(X)
 # Create DBSCAN model
 dbscan = DBSCAN(
     eps=0.8,      #eps defines how close two points should be to be considered neighbors(eps as a circle radius around 		  #each data point.
-    min_samples=2  #Minimum number of points required inside the eps radius to create a cluster.
+    min_samples=3  #Minimum number of points required inside the eps radius to create a cluster.
 )
 # Train model
 clusters = dbscan.fit_predict(X_scaled)

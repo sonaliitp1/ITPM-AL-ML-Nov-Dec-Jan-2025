@@ -56,7 +56,7 @@ plt.show()
 hc = AgglomerativeClustering(
     n_clusters=2,
     metric="euclidean",
-    linkage="ward"  #linkage='ward': Merge clusters to minimize within-cluster variance.
+    linkage="ward"  #Ward's method tries to combine groups whose members are relatively similar.
 )
 
 
